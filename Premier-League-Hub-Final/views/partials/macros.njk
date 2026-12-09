@@ -1,0 +1,18 @@
+{# Reusable pieces (Week 8 macros). Import with: {% import "partials/macros.njk" as ui %} #}
+
+{# label + input #}
+{% macro field(name, label, type="text", value="") %}
+    <label for="{{ name }}">{{ label }}</label>
+    <input type="{{ type }}" id="{{ name }}" name="{{ name }}" value="{{ value }}" required>
+{% endmacro %}
+
+{# W / D / L circle #}
+{% macro chip(result) %}<span class="chip chip-{{ result }}">{{ result }}</span>{% endmacro %}
+
+{# page heading; live=true adds the "Live" pill that common.js switches on #}
+{% macro pageTitle(title, subtitle, live=false) %}
+    <div class="page-title">
+        <div><h2>{{ title }}</h2><p>{{ subtitle }}</p></div>
+        {% if live %}<span id="live-status" class="live">Connecting</span>{% endif %}
+    </div>
+{% endmacro %}

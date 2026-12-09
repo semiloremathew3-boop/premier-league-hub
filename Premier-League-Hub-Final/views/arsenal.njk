@@ -1,0 +1,8 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Arsenal" %}
+
+{% block content %}
+    {{ ui.pageTitle("Arsenal Dashboard", "Position, results and fixtures from the data in MongoDB.", live=true) }}
+    <div id="live-area" data-fragment="dashboard">{% include "partials/dashboard.njk" %}</div>
+{% endblock %}

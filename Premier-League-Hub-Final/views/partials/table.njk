@@ -1,0 +1,47 @@
+{# Home page body: league table + latest results + Arsenal snapshot.
+   Used by index.njk AND by /fragment/table for live updates. #}
+{% import "partials/macros.njk" as ui %}
+<div class="grid">
+    <section class="card">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>#</th><th>Club</th><th class="num">P</th><th class="num">W</th><th class="num">D</th>
+                    <th class="num">L</th><th class="num">GF</th><th class="num">GA</th><th class="num">GD</th><th class="num">Pts</th></tr></thead>
+                <tbody>
+                {% for r in table %}
+                    <tr class="{% if r.featured %}featured{% endif %} {% if loop.index <= 2 %}zone-top{% elif loop.revindex <= 2 %}zone-bottom{% endif %}">
+                        <td class="pos">{{ r.position }}</td>
+                        <td class="club">{{ r.name }}</td>
+                        <td class="num">{{ r.played }}</td><td class="num">{{ r.won }}</td><td class="num">{{ r.drawn }}</td>
+                        <td class="num">{{ r.lost }}</td><td class="num">{{ r.gf }}</td><td class="num">{{ r.ga }}</td>
+                        <td class="num">{{ r.gd | signed }}</td><td class="num pts">{{ r.points }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="form-actions"><a class="button secondary" href="/download/table">Download table (CSV)</a></div>
+    </section>
+
+    <div class="stack">
+        <section class="card">
+            <h3>Latest results</h3>
+            <ul class="match-list">
+            {% for f in latest %}
+                <li class="match-row"><span class="home">{{ f.home.name }}</span>
+                    <span class="score">{{ f.homeGoals }} - {{ f.awayGoals }}</span><span>{{ f.away.name }}</span></li>
+            {% else %}
+                <li class="muted">No results yet.</li>
+            {% endfor %}
+            </ul>
+        </section>
+        {% if d %}
+        <section class="card">
+            <h3>{{ d.team.name }}</h3>
+            <p>{{ d.row.position | ordinal }} of {{ d.totalTeams }} with {{ d.row.points }} points</p>
+            <div class="form-chips">{% for m in d.form %}{{ ui.chip(m.result) }}{% endfor %}</div>
+            <div class="form-actions"><a class="button small" href="/arsenal">Open dashboard</a></div>
+        </section>
+        {% endif %}
+    </div>
+</div>

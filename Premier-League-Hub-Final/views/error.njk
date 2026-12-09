@@ -1,0 +1,10 @@
+{% extends "layout.njk" %}
+{% set title = code %}
+
+{% block content %}
+    <section class="card" style="text-align: center; padding: 50px 20px;">
+        <div style="font-size: 4.5rem; font-weight: 900; color: var(--magenta);">{{ code }}</div>
+        <h2>{{ "Offside! That page isn't on the pitch." if code == 404 else "Red card! Something went wrong on our side." }}</h2>
+        <p><a class="button" href="/">Back to the league table</a></p>
+    </section>
+{% endblock %}

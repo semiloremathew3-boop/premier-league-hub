@@ -1,0 +1,26 @@
+{# Fixture list grouped by matchday (built-in groupby filter). Used by fixtures.njk AND /fragment/fixtures.
+   Logged in: each match is a small form with score boxes. Visitors only see the scores. #}
+{% for matchday, matches in fixtures | groupby("matchday") %}
+    <div class="matchday">Matchday {{ matchday }}</div>
+    {% for f in matches %}
+        <form class="fixture" method="post" action="/api/fixtures/{{ f._id }}/result">
+            <span class="home">{{ f.home.name }}</span>
+            {% if user %}
+                <div class="goals">
+                    <input type="number" name="homeGoals" min="0" max="20" value="{{ f.homeGoals if f.played }}">
+                    <span>-</span>
+                    <input type="number" name="awayGoals" min="0" max="20" value="{{ f.awayGoals if f.played }}">
+                </div>
+            {% else %}
+                <strong>{{ f.homeGoals + " - " + f.awayGoals if f.played else "vs" }}</strong>
+            {% endif %}
+            <span class="away">{{ f.away.name }}</span>
+            <div class="action">
+                {% if user %}<button class="small">Save</button>{% endif %}
+                <span class="status {{ 'done' if f.played else 'todo' }}">{{ "Played" if f.played else "Upcoming" }}</span>
+            </div>
+        </form>
+    {% endfor %}
+{% else %}
+    <p class="muted">No matches found.</p>
+{% endfor %}

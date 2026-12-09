@@ -1,0 +1,24 @@
+{# The header. Included by layout.njk. user + currentPath come from res.locals (server.js). #}
+{% set links = [["/", "League Table"], ["/arsenal", "Arsenal"], ["/fixtures", "Fixtures & Results"], ["/teams", "Teams"]] %}
+<header class="site-header">
+    <div class="inner">
+        <a class="brand" href="/">
+            <img src="/static/img/badge.svg" alt="">
+            <div><div class="name">Premier League Hub</div><div class="tag">Featuring Arsenal</div></div>
+        </a>
+        <nav>
+            {% for link in links %}
+                <a href="{{ link[0] }}" {% if currentPath == link[0] %}class="active"{% endif %}>{{ link[1] }}</a>
+            {% endfor %}
+            <div class="user-area">
+                {% if user %}
+                    <a href="/account">{{ user.username }}</a>
+                    <form method="post" action="/logout"><button>Log out</button></form>
+                {% else %}
+                    <a href="/login">Log in</a>
+                    <a href="/register">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+</header>

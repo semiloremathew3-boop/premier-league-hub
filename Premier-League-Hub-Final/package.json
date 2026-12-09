@@ -1,0 +1,16 @@
+{
+    "name": "premier-league-hub",
+    "version": "1.0.0",
+    "description": "Premier League Hub: league management server with an Arsenal dashboard, MongoDB, Nunjucks and logins (Advanced Internet Programming final)",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "express-session": "^1.19.0",
+        "mongoose": "^9.13.3",
+        "nunjucks": "^3.2.4"
+    }
+}

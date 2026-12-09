@@ -1,0 +1,47 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Teams" %}
+
+{% block content %}
+    {{ ui.pageTitle("Team Management", "Add, edit and remove clubs. Only logged-in users see this page.") }}
+    <div class="grid">
+        <section class="card">
+            <table>
+                <thead><tr><th>Club</th><th>Stadium</th><th></th></tr></thead>
+                <tbody>
+                {% for t in teams %}
+                    <tr {% if t.featured %}class="featured"{% endif %}>
+                        <td class="club">{{ t.name }}</td>
+                        <td>{{ t.stadium }}</td>
+                        <td class="num">
+                            {# Edit = reload this page with ?edit=<id> in the QUERY STRING #}
+                            <a class="button small secondary" href="/teams?edit={{ t._id }}">Edit</a>
+                            {% if not t.featured %}
+                                <form method="post" action="/teams/{{ t._id }}/delete" style="display: inline"
+                                      onsubmit="return confirm('Remove this team and all of its fixtures?')">
+                                    <button class="small danger">Remove</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+            <h3>{{ "Edit " + editing.name if editing else "Add a team" }}</h3>
+            {# One form for both: editing -> posts to /teams/<id>/edit, otherwise to /teams #}
+            <form method="post" action="{{ '/teams/' + editing._id + '/edit' if editing else '/teams' }}">
+                {{ ui.field("name", "Team name", value=editing.name) }}
+                <label for="stadium">Stadium (optional)</label>
+                <input type="text" id="stadium" name="stadium" value="{{ editing.stadium }}">
+                <div class="form-actions">
+                    <button>{{ "Save changes" if editing else "Add team" }}</button>
+                    {% if editing %}<a class="button secondary" href="/teams">Cancel</a>{% endif %}
+                </div>
+            </form>
+        </section>
+    </div>
+{% endblock %}

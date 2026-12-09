@@ -1,0 +1,30 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Fixtures" %}
+
+{% block content %}
+    {{ ui.pageTitle("Fixtures & Results", "Enter a score and press Save." if user else "Log in to enter scores.", live=true) }}
+    <section class="card">
+        {# GET form: the choices go into the QUERY STRING, e.g. /fixtures?status=played&team=... #}
+        <form class="filters" method="get" action="/fixtures" onchange="this.submit()">
+            <div>
+                <label for="status">Show</label>
+                <select id="status" name="status">
+                    <option value="">All matches</option>
+                    <option value="upcoming" {% if query.status == "upcoming" %}selected{% endif %}>Upcoming only</option>
+                    <option value="played" {% if query.status == "played" %}selected{% endif %}>Played only</option>
+                </select>
+            </div>
+            <div>
+                <label for="team">Club</label>
+                <select id="team" name="team">
+                    <option value="">All clubs</option>
+                    {% for t in teams %}
+                        <option value="{{ t._id }}" {% if query.team == t._id | string %}selected{% endif %}>{{ t.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+        <div id="live-area" data-fragment="fixtures">{% include "partials/fixtures.njk" %}</div>
+    </section>
+{% endblock %}

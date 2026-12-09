@@ -1,0 +1,16 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Register" %}
+
+{% block content %}
+    {{ ui.pageTitle("Create an account", "Your password is stored as a salted hash, never as plain text.") }}
+    <section class="card auth-card">
+        {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+        <form method="post" action="/register">
+            {{ ui.field("username", "Username (3-20 letters, numbers, _)", value=username) }}
+            {{ ui.field("password", "Password (at least 8 characters)", type="password") }}
+            {{ ui.field("confirm", "Repeat password", type="password") }}
+            <div class="form-actions"><button>Register</button></div>
+        </form>
+    </section>
+{% endblock %}

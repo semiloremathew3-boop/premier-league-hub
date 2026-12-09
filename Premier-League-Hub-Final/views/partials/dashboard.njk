@@ -1,0 +1,40 @@
+{# Arsenal dashboard body. Used by arsenal.njk AND /fragment/dashboard. #}
+{% import "partials/macros.njk" as ui %}
+<section class="hero">
+    <div>
+        <h2>{{ d.team.name }}</h2>
+        <p>{{ d.team.stadium }}</p>
+        <p>{% if d.row.position == 1 %}Top of the table{% else %}{{ d.leader.points - d.row.points }} points behind {{ d.leader.name }}{% endif %}</p>
+    </div>
+    <div class="position">
+        <div class="big">{{ d.row.position | ordinal }}</div>
+        <div class="small">of {{ d.totalTeams }} clubs</div>
+    </div>
+</section>
+
+<div class="stats">
+    {% for label, value in { "Played": d.row.played, "Won": d.row.won, "Drawn": d.row.drawn,
+                             "Lost": d.row.lost, "Goal diff": d.row.gd | signed, "Points": d.row.points } %}
+        <div class="stat"><div class="value">{{ value }}</div><div class="label">{{ label }}</div></div>
+    {% endfor %}
+</div>
+
+<div class="two-col">
+    <section class="card">
+        <h3>Upcoming</h3>
+        {% for m in d.upcoming %}
+            <div class="list-row"><span>MD{{ m.matchday }} &nbsp;{{ m.opponent }}</span><span class="venue">{{ m.venue }}</span></div>
+        {% else %}
+            <p class="muted">No upcoming fixtures.</p>
+        {% endfor %}
+    </section>
+    <section class="card">
+        <h3>Results</h3>
+        {% for m in d.results %}
+            <div class="list-row"><span>MD{{ m.matchday }} &nbsp;{{ m.opponent }} ({{ m.venue }})</span>
+                <span><strong>{{ m.score }}</strong> {{ ui.chip(m.result) }}</span></div>
+        {% else %}
+            <p class="muted">No results yet.</p>
+        {% endfor %}
+    </section>
+</div>

@@ -1,0 +1,17 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Log in" %}
+
+{% block content %}
+    {{ ui.pageTitle("Log in", "Logged-in users can manage teams and enter results.") }}
+    <section class="card auth-card">
+        {% if registered %}<p class="notice ok">Account created. You can log in now.</p>{% endif %}
+        {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+        {# POST: the password goes in the HTTP body, never in the URL #}
+        <form method="post" action="/login">
+            {{ ui.field("username", "Username", value=username) }}
+            {{ ui.field("password", "Password", type="password") }}
+            <div class="form-actions"><button>Log in</button><a class="button secondary" href="/register">Register</a></div>
+        </form>
+    </section>
+{% endblock %}

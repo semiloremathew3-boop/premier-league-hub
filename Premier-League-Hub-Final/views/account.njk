@@ -1,0 +1,16 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "Account" %}
+
+{% block content %}
+    {{ ui.pageTitle("Hi, " + user.username, "What your server-side session has tracked so far.") }}
+    <section class="card auth-card">
+        <ul class="info-list">
+            <li><span>Logged in at</span><strong>{{ session.loginTime | date }}</strong></li>
+            <li><span>Previous login</span><strong>{{ session.previousLogin | date }}</strong></li>
+            <li><span>Pages viewed this session</span><strong>{{ session.pageViews or 0 }}</strong></li>
+            <li><span>Results entered this session</span><strong>{{ session.resultsEntered or 0 }}</strong></li>
+            <li><span>Last pages visited</span><strong>{{ session.pages | join(", ") }}</strong></li>
+        </ul>
+    </section>
+{% endblock %}

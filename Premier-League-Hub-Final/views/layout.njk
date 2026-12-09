@@ -1,0 +1,18 @@
+{# Every page extends this file and fills in the "content" block (Week 8 inheritance) #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | Premier League Hub</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+{% include "partials/nav.njk" %}
+<main>
+    {% block content %}{% endblock %}
+</main>
+<div id="toast" class="toast"></div>
+<script src="/static/js/common.js"></script>
+</body>
+</html>

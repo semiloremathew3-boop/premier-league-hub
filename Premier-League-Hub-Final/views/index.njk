@@ -1,0 +1,9 @@
+{% extends "layout.njk" %}
+{% import "partials/macros.njk" as ui %}
+{% set title = "League Table" %}
+
+{% block content %}
+    {{ ui.pageTitle("League Table", "Calculated from the match results stored in MongoDB.", live=true) }}
+    {# data-fragment tells common.js which /fragment/... to fetch when the server announces a change #}
+    <div id="live-area" data-fragment="table">{% include "partials/table.njk" %}</div>
+{% endblock %}
